@@ -1,0 +1,28 @@
+.ag-btn {
+    padding: 4px 8px;
+    margin-right: 5px;
+    font-size: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  
+  .ag-btn-edit {
+    background-color: #14b8a6;
+    color: white;
+  }
+  
+  .ag-btn-edit:hover {
+    background-color: #0d9488;
+  }
+  
+  .ag-btn-delete {
+    background-color: #ef4444;
+    color: white;
+  }
+  
+  .ag-btn-delete:hover {
+    background-color: #dc2626;
+  }
+  

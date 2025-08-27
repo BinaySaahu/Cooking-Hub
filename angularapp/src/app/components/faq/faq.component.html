@@ -1,0 +1,25 @@
+<div class="faq-container p-6">
+  <input
+    type="text"
+    [(ngModel)]="searchTerm"
+    (input)="searchFaqs()"
+    placeholder="Search your question..."
+    class="w-full p-2 mb-4 border rounded"
+  />
+
+  <div *ngFor="let faq of filteredFaqs">
+    <div class="flex justify-between items-center cursor-pointer border-b py-2" (click)="toggleAnswer(faq)">
+      <h3 class="font-bold text-lg">{{ faq.question }}</h3>
+      <span class="text-xl font-bold">
+        {{ faq.showAnswer ? '−' : '+' }}
+      </span>
+    </div>
+    <div *ngIf="faq.showAnswer" class="mb-4 text-gray-700">
+      {{ faq.answer }}
+    </div>
+  </div>
+
+  <div *ngIf="searchTerm.trim().length > 0 && filteredFaqs.length === 0">
+    <p class="text-gray-500">No matching questions found.</p>
+  </div>
+</div>

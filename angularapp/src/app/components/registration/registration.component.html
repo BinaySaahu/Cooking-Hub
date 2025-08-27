@@ -1,0 +1,147 @@
+<div class="flex flex-col items-center justify-center px-6 py-32 mx-auto bg-[url(../assets/doodle.png)]">
+  <div class="w-full bg-[#FFF5E0] rounded-lg shadow max-w-md font-bold">
+    <div class="space-y-6 p-8">
+      <h1 class="text-[#0A6847] text-2xl">Registration</h1>
+      <p class="mt-2 text-sm text-gray-600">Create a new account</p>
+
+      <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" class="space-y-4 md:space-y-6">
+
+        <!-- Username -->
+        <div>
+          <label for="username" class="block mb-2 text-sm text-[#0A6847]">Username</label>
+          <input id="username" type="text" formControlName="Username" class="border rounded-lg w-full p-2.5 text-sm">
+          <div *ngIf="registrationForm.get('Username')?.invalid && registrationForm.get('Username')?.touched" class="text-red-500 text-xs mt-1">
+            Username is required and must be at least 3 characters.
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="email" class="block mb-2 text-sm text-[#0A6847]">Email</label>
+          <input id="email" type="email" formControlName="Email" class="border rounded-lg w-full p-2.5 text-sm">
+          <div *ngIf="registrationForm.get('Email')?.invalid && registrationForm.get('Email')?.touched" class="text-red-500 text-xs mt-1">
+            Please enter a valid email.
+          </div>
+        </div>
+
+        <!-- Mobile -->
+        <div>
+          <label for="mobile" class="block mb-2 text-sm text-[#0A6847]">Mobile Number</label>
+          <input id="mobile" type="tel" maxlength="10" formControlName="MobileNumber" class="border rounded-lg w-full p-2.5 text-sm">
+          <div *ngIf="registrationForm.get('MobileNumber')?.invalid && registrationForm.get('MobileNumber')?.touched" class="text-red-500 text-xs mt-1">
+            Please enter a valid 10-digit mobile number.
+          </div>
+        </div>
+
+        <!-- Password -->
+        <!-- Password -->
+        <div class="mb-4 relative">
+          <label for="password" class="block mb-2 text-sm text-[#0A6847]">Password</label>
+          <div class="relative">
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="Password"
+              class="border rounded-lg w-full p-2.5 text-sm outline-none pr-10"
+              placeholder="Password"
+            />
+            <button
+              type="button"
+              (click)="togglePasswordVisibility()"
+              class="absolute right-3 top-1/2 -translate-y-1/2 transform text-gray-500"
+              tabindex="-1"
+            >
+              <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M10 3C5 3 1.73 7.11 1 10c.73 2.89 4 7 9 7s8.27-4.11 9-7c-.73-2.89-4-7-9-7zm0 12a5 5 0 110-10 5 5 0 010 10z"/>
+                <path d="M10 7a3 3 0 100 6 3 3 0 000-6z"/>
+              </svg>
+              <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M4.03 3.97a.75.75 0 011.06 0l11 11a.75.75 0 11-1.06 1.06l-1.3-1.3A8.96 8.96 0 0110 17c-5 0-8.27-4.11-9-7a8.96 8.96 0 012.58-3.94L3 5.03a.75.75 0 010-1.06zM10 5c1.48 0 2.83.53 3.89 1.41l-1.42 1.42A3 3 0 0010 7a3 3 0 00-2.83 2.01L5.7 7.54A6.96 6.96 0 0110 5z"/>
+              </svg>
+            </button>
+          </div>
+          <div *ngIf="registrationForm.get('Password')?.invalid && registrationForm.get('Password')?.touched" class="text-red-500 text-xs mt-1">
+            Password must be at least 6 characters and include uppercase, lowercase, number, and special character.
+          </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="mb-4 relative">
+          <label for="confirmPassword" class="block mb-2 text-sm text-[#0A6847]">Confirm Password</label>
+          <div class="relative">
+            <input
+              id="confirmPassword"
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              formControlName="ConfirmPassword"
+              class="border rounded-lg w-full p-2.5 text-sm outline-none pr-10"
+              placeholder="Confirm Password"
+            />
+            <button
+              type="button"
+              (click)="toggleConfirmPasswordVisibility()"
+              class="absolute right-3 top-1/2 -translate-y-1/2 transform text-gray-500"
+              tabindex="-1"
+            >
+              <svg *ngIf="!showConfirmPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M10 3C5 3 1.73 7.11 1 10c.73 2.89 4 7 9 7s8.27-4.11 9-7c-.73-2.89-4-7-9-7zm0 12a5 5 0 110-10 5 5 0 010 10z"/>
+                <path d="M10 7a3 3 0 100 6 3 3 0 000-6z"/>
+              </svg>
+              <svg *ngIf="showConfirmPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M4.03 3.97a.75.75 0 011.06 0l11 11a.75.75 0 11-1.06 1.06l-1.3-1.3A8.96 8.96 0 0110 17c-5 0-8.27-4.11-9-7a8.96 8.96 0 012.58-3.94L3 5.03a.75.75 0 010-1.06zM10 5c1.48 0 2.83.53 3.89 1.41l-1.42 1.42A3 3 0 0010 7a3 3 0 00-2.83 2.01L5.7 7.54A6.96 6.96 0 0110 5z"/>
+              </svg>
+            </button>
+          </div>
+          <div *ngIf="registrationForm.hasError('passwordsMismatch') && registrationForm.get('ConfirmPassword')?.touched" class="text-red-500 text-xs mt-1">
+            Passwords do not match.
+          </div>
+        </div>
+
+
+        <!-- Role -->
+        <div>
+          <label for="role" class="block mb-2 text-sm text-[#0A6847]">Role</label>
+          <select id="role" formControlName="UserRole" class="border rounded-lg w-full p-2.5 text-sm">
+            <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+          </select>
+        </div>
+
+        <!-- Admin Code -->
+        <div *ngIf="registrationForm.get('UserRole')?.value === 'Admin'">
+          <label for="adminCode" class="block mb-2 text-sm text-[#0A6847]">Admin Code</label>
+          <input id="adminCode" type="text" formControlName="AdminCode" class="border rounded-lg w-full p-2.5 text-sm">
+        </div>
+
+        <!-- OTP Section -->
+        <div *ngIf="otpSent">
+          <label for="otp" class="block mb-2 text-sm text-[#0A6847]">Enter OTP</label>
+          <input id="otp" type="text" formControlName="Otp" maxlength="6" class="border rounded-lg w-full p-2.5 text-sm" placeholder="6-digit OTP">
+        </div>
+
+        <!-- Error and Success Messages -->
+        <div *ngIf="errorMessage" class="text-red-600 text-sm">{{ errorMessage }}</div>
+        <div *ngIf="successMessage" class="text-green-600 text-sm">{{ successMessage }}</div>
+
+        <!-- Buttons -->
+        <div *ngIf="!otpSent">
+          <button type="button" (click)="sendOtp()" class="w-full bg-green-600 text-white rounded-md p-2.5 text-sm hover:bg-green-700">
+            {{ submitting ? 'Sending...' : 'Send OTP' }}
+          </button>
+        </div>
+
+        <div *ngIf="otpSent">
+          <button type="submit" [disabled]="submitting" class="w-full bg-green-600 text-white rounded-md p-2.5 text-sm hover:bg-green-700">
+            {{ submitting ? 'Registering...' : 'Verify OTP & Register' }}
+          </button>
+        </div>
+
+        <div class="text-center mt-4">
+          <p class="text-sm text-gray-600">
+            Already have an account?
+            <a routerLink="/login" class="text-green-700 font-semibold hover:underline">Login here</a>
+          </p>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
